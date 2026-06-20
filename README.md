@@ -1,0 +1,1 @@
+Built an interactive music player application using HTML, CSS, and JavaScript featuring audio playback controls such as play, pause, next, and previous. Added song information display, progress tracking, duration display, volume controls, and a responsive user-friendly interface.

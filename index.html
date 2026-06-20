@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎵 Music Player</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <div class="app" id="app">
+        <!-- Dynamic Background -->
+        <div class="dynamic-bg" id="dynamicBg">
+            <div class="bg-layer layer1"></div>
+            <div class="bg-layer layer2"></div>
+            <div class="bg-layer layer3"></div>
+            <div class="bg-layer layer4"></div>
+            <div class="bg-layer layer5"></div>
+            <div class="bg-layer layer6"></div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-cloud-moon"></i>
+                <span>Music-Player</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="active" data-page="home"><i class="fas fa-home"></i> Home</a>
+                <a href="#" data-page="liked"><i class="fas fa-heart"></i> Liked Songs</a>
+                <a href="#" data-page="explore"><i class="fas fa-compass"></i> Explore</a>
+            </nav>
+            <div class="playlist-section">
+                <h4>Your Playlist</h4>
+                <ul id="playlistMenu"></ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="page-title" id="pageTitle">Home</h1>
+                </div>
+                <div class="header-right">
+                    <div class="header-info">
+                        <span class="date-time" id="dateTime"></span>
+                        <span class="language">ENG</span>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="profile-btn">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div id="pageContent">
+                <!-- Home Page -->
+                <div class="page home-page active" id="homePage">
+                    <div class="player-card">
+                        <!-- Album Art -->
+                        <div class="album-section">
+                            <div class="album-cover-wrapper">
+                                <img id="albumArt" src="" alt="Album Cover" class="album-cover" />
+                                <div class="album-glow" id="albumGlow"></div>
+                                <div class="album-shine"></div>
+                            </div>
+                        </div>
+
+                        <!-- Song Info -->
+                        <div class="song-details">
+                            <h2 id="songTitle">Loading...</h2>
+                            <p id="artistName">Loading...</p>
+                            <span class="genre-badge" id="songGenre">Loading</span>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="controls-section">
+                            <div class="controls">
+                                <button class="ctrl-btn" id="shuffleBtn" title="Shuffle">
+                                    <i class="fas fa-random"></i>
+                                </button>
+                                <button class="ctrl-btn" id="prevBtn" title="Previous">
+                                    <i class="fas fa-step-backward"></i>
+                                </button>
+                                <button class="ctrl-btn play-btn" id="playBtn" title="Play">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="ctrl-btn" id="nextBtn" title="Next">
+                                    <i class="fas fa-step-forward"></i>
+                                </button>
+                                <button class="ctrl-btn" id="repeatBtn" title="Repeat">
+                                    <i class="fas fa-repeat"></i>
+                                </button>
+                            </div>
+
+                            <!-- Progress -->
+                            <div class="progress-section">
+                                <span class="time" id="currentTime">0:00</span>
+                                <div class="progress-bar" id="progressBar">
+                                    <div class="progress-fill" id="progressFill"></div>
+                                    <div class="progress-handle" id="progressHandle"></div>
+                                </div>
+                                <span class="time" id="totalTime">0:00</span>
+                            </div>
+
+                            <!-- Bottom Row -->
+                            <div class="bottom-row">
+                                <div class="volume-control">
+                                    <button class="volume-btn" id="volumeBtn">
+                                        <i class="fas fa-volume-high"></i>
+                                    </button>
+                                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="80" />
+                                </div>
+                                <div class="right-controls">
+                                    <button class="favorite-btn" id="favoriteBtn">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                    <button class="playlist-toggle-btn" id="playlistToggle">
+                                        <i class="fas fa-list"></i>
+                                        <span class="badge" id="playlistBadge">0</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Liked Songs Page -->
+                <div class="page liked-page" id="likedPage">
+                    <div class="page-header">
+                        <h2><i class="fas fa-heart" style="color: #ef4444;"></i> Liked Songs</h2>
+                        <span class="liked-count" id="likedCount">0 songs</span>
+                    </div>
+                    <div class="liked-list" id="likedList">
+                        <div class="empty-state">
+                            <i class="fas fa-heart"></i>
+                            <h3>No liked songs yet</h3>
+                            <p>Heart your favorite songs and they'll appear here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explore Page -->
+                <div class="page explore-page" id="explorePage">
+                    <div class="page-header">
+                        <h2><i class="fas fa-compass"></i> Explore</h2>
+                        <span>Discover new music</span>
+                    </div>
+                    <div class="explore-grid" id="exploreGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Playlist Panel -->
+        <div class="playlist-panel" id="playlistPanel">
+            <div class="playlist-header">
+                <h3><i class="fas fa-music"></i> Playlist</h3>
+                <button class="close-btn" id="closePlaylist"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="playlist-items" id="playlistItems"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMsg">Added to favorites!</span>
+    </div>
+
+    <script src="data/playlist.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
